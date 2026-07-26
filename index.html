@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposal For Meera ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffd6e7,#ffc0cb,#ffe6f2);
+position:relative;
+}
+
+.container{
+text-align:center;
+z-index:5;
+padding:30px;
+}
+
+h1{
+font-size:60px;
+font-family:'Great Vibes',cursive;
+color:#d1006f;
+margin-bottom:20px;
+text-shadow:2px 2px 8px white;
+}
+
+.quote{
+font-size:22px;
+color:#7a0048;
+max-width:800px;
+margin:auto;
+line-height:1.6;
+}
+
+.buttons{
+margin-top:45px;
+}
+
+button{
+padding:15px 35px;
+font-size:22px;
+border:none;
+border-radius:40px;
+margin:15px;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+#yes{
+background:#ff2d75;
+color:white;
+}
+
+#yes:hover{
+transform:scale(1.1);
+}
+
+#no{
+background:white;
+color:#ff2d75;
+position:absolute;
+}
+
+#message{
+margin-top:30px;
+font-size:36px;
+font-family:'Great Vibes',cursive;
+color:#d1006f;
+display:none;
+animation:pop 1s infinite alternate;
+}
+
+@keyframes pop{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+color:#ff2d75;
+font-size:20px;
+animation:float linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+}
+</style>
+
+</head>
+<body>
+
+<audio autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<h1>Meera ❤️</h1>
+
+<h2 style="color:#ff2d75;font-size:40px;">
+Will You Be My Life Partner?
+</h2>
+
+<p class="quote">
+"My heart found its home the day it found you.
+Every smile of yours makes my world brighter.
+I don't want just beautiful moments...
+I want a beautiful lifetime with you.
+Will you make me the happiest person by becoming my life partner? ❤️"
+</p>
+
+<div class="buttons">
+<button id="yes">Yes ❤️</button>
+<button id="no">No 😅</button>
+</div>
+
+<div id="message">
+Yay!! ❤️<br>
+You made me the happiest person in the world! 💍🌹
+</div>
+
+</div>
+
+<script>
+
+const no=document.getElementById("no");
+
+function moveButton(){
+
+let x=Math.random()*(window.innerWidth-150);
+
+let y=Math.random()*(window.innerHeight-80);
+
+no.style.left=x+"px";
+no.style.top=y+"px";
+
+}
+
+no.addEventListener("mouseover",moveButton);
+no.addEventListener("touchstart",moveButton);
+
+document.getElementById("yes").onclick=function(){
+
+document.getElementById("message").style.display="block";
+
+for(let i=0;i<100;i++){
+createHeart();
+}
+
+}
+
+function createHeart(){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(15+Math.random()*30)+"px";
+
+heart.style.animationDuration=(4+Math.random()*6)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},9000);
+
+}
+
+setInterval(()=>{
+
+createHeart();
+
+},250);
+
+</script>
+
+</body>
+</html>
